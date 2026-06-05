@@ -1,0 +1,122 @@
+# ============================================
+# 智慧社区服务管理平台 - 主配置文件
+# ============================================
+# 应用运行在本地，MySQL 和 Redis 运行在 Docker 服务器
+# Docker 服务器 IP: 10.107.248.40
+# ============================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: smart-community
+
+  # 环境配置
+  profiles:
+    active: dev
+
+  # 数据源配置（连接 Docker 服务器的 MySQL）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://10.107.248.40:3306/smart_community?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: community
+    password: community123456
+
+  # Redis 配置（连接 Docker 服务器的 Redis）
+  data:
+    redis:
+      host: 10.107.248.40
+      port: 6379
+      password:
+      database: 0
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+
+  # Spring Session 配置
+  session:
+    store-type: redis
+    timeout: 1800s
+    redis:
+      namespace: smart:session
+
+  # Jackson 配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+  # 文件上传配置http://localhost:8080/doc.html#/home
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+# ============================================
+# MyBatis-Plus 配置
+# ============================================
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.community.module.*.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# ============================================
+# JWT 配置
+# ============================================
+jwt:
+  secret: SmartCommunitySecretKey2026VeryLongSecretKeyForHS256Algorithm
+  expiration: 86400000  # 24小时（毫秒）
+  header: Authorization
+  prefix: "Bearer "
+
+# ============================================
+# Knife4j (Swagger) 配置
+# ============================================
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# ============================================
+# 日志配置
+# ============================================
+logging:
+  level:
+    com.community: debug
+    com.community.tenant: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
+
+# ============================================
+# 自定义配置
+# ============================================
+community:
+  # 文件上传路径
+  upload:
+    path: ./uploads/
+    url-prefix: /files/
+  # 默认密码
+  default-password: 123456

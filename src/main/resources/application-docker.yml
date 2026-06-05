@@ -1,0 +1,17 @@
+# ============================================
+# Docker 环境专用配置
+# ============================================
+# 使用方式：在 docker-compose.yml 的环境变量中设置
+#   SPRING_PROFILES_ACTIVE: docker
+# ============================================
+
+# Docker 环境下关闭详细日志
+logging:
+  level:
+    com.community: info
+    root: warn
+
+# Docker 环境下关闭 SQL 日志
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
